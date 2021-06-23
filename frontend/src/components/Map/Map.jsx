@@ -64,10 +64,10 @@ export const Map = ({
   }
  
   if ((unit == 1 && toggleStateBurden == true)) {
-    mapTitle = `${graphTitle}, ${titleAreaName}, ${graphTimeperiod}`;
+    mapTitle = `${graphTitle},${graphUnit},${titleAreaName},${graphTimeperiod}`;
   }
   else{
-    mapTitle =  `${graphTitle}, ${titleAreaName}, ${graphTimeperiod}`;
+    mapTitle =  `${graphTitle},Number,${titleAreaName},${graphTimeperiod}`;
   }
 
   function thresholdLabels({i, genLength, generatedLabels,labelDelimiter}) {
@@ -153,9 +153,9 @@ export const Map = ({
     if(null!== selStateData && selStateData.length > 0)
     {
       if(level === 2){
-        statusMsg=" Click on map to select distirct or click on back button go back to India"
+        statusMsg=" Click on map to select distirct \n or back to return"
       }else if(level === 3){
-        statusMsg=`Click on map to select district or click back button to go back to state`
+        statusMsg=`Click on map to select district \n or back to return`
       }
     }
     if(selTimeperiod == NFHS5)
@@ -180,7 +180,7 @@ export const Map = ({
   useEffect(() => {
     const svg = select(svgRef.current);
 
-    // const legend = select(svgRef.current)
+    const legend = select(svgRef.current)
     let windowWidth = window.screen.width;
     let windowHeight = window.screen.height;
 
@@ -574,15 +574,47 @@ export const Map = ({
       }
 
     }
-if(width > 680){
-    svg.append("g")
-      .attr("class", "legendQuant")
-        .attr("transform", `translate(${width-100},${adjustedHeight-220})`)}
-        else{
+    let msg = legend.append("text")
+      .style("font-size","12px")
+      .attr("class", "statusmsg")
+      if(width < 680 && selArea == 1){
           svg.append("g")
+             .attr("class", "legendQuant")
+            .attr("transform", `translate(${width-100},${adjustedHeight-450})`)
+          msg
+            .text(statusMsg)
+            .attr("transform", `translate(${width-150},${adjustedHeight- 120})`)
+      }else if(width < 680){
+        console.log(level)
+        if(level === 2 || level === 3){
+            msg.text(statusMsg)
+
+            .attr("transform", `translate(${width-380},${adjustedHeight- 120})`)
+          }
+        }
+    
+      else{
+         
+          if(level === 2 || level === 3){
+           
+              msg.text(statusMsg).attr("transform", `translate(${width-280},${adjustedHeight- 80})`)
+               }
+          else{
+              msg.text(statusMsg)
+                .attr("transform", `translate(${width-150},${adjustedHeight- 80})`)
+            }
+          }
+    if(width > 680){
+        svg.append("g")
           .attr("class", "legendQuant")
-            .attr("transform", `translate(${width-(width-100)},${adjustedHeight- 220})`)}
-        
+          .attr("transform", `translate(${width-150},${adjustedHeight-220})`)
+        }
+    else{
+        svg.append("g")
+            .attr("class", "legendQuant")
+            .attr("transform", `translate(${width-100},${adjustedHeight- 320})`)
+        }
+            
 
     let formatter = format(".1f");
     let myLegend;
@@ -694,9 +726,7 @@ if(width > 680){
         {backButton}
       </div>
       
-      <div className="map_req_text">
-          <div id="info-msg" className="msg">{statusMsg}</div>
-      </div>
+      
     </div>
   </div>
 
